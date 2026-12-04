@@ -1,0 +1,20 @@
+<!--#tete-->
+<style>
+  body { background: var(--gris); }
+  .axe { position:absolute; left: 80px; right: 80px; top: 560px; height: 10px; background: var(--creme); }
+  .ev { position:absolute; width: 210px; text-align:center; transform: translateX(-50%); }
+  .ev .a { font-family:"Bebas"; font-size: 64px; color: var(--jaune); line-height: 1; }
+  .ev .t { font-family:"Oswald"; font-size: 28px; line-height: 1.15; color: #fff; margin-top: 8px; }
+  .ev .p { position:absolute; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; border: 6px solid var(--creme); }
+  .haut { bottom: 560px; } .haut .p { bottom: -38px; }
+  .bas { top: 600px; } .bas .p { top: -58px; }
+</style>
+<div class="axe"></div>
+<div id="f"></div>
+<script>
+const E = [["1962", "premier pétrole exporté", "#222"], ["1971", "naissance de la fédération", "#222"], ["2006", "création de Masdar", "var(--jaune)"],
+  ["2009", "contrat nucléaire avec la Corée du Sud", "var(--vert)"], ["2019", "centrale solaire Noor Abu Dhabi", "var(--jaune)"], ["2020", "premier réacteur de Barakah", "var(--vert)"],
+  ["2021", "objectif neutralité carbone 2050", "var(--jaune)"], ["2023", "COP28 à Dubaï", "var(--jaune)"], ["2026", "Ormuz bloqué, sortie de l'OPEP", "var(--rouge)"], ["2027", "5 Mb/j de capacité et solaire 24 h/24", "var(--rouge)"]];
+f.innerHTML = E.map(([a, t, c], i) => `<div class="ev ${i % 2 ? "bas" : "haut"}" style="left:${170 + i * 176}px"><div class="p" style="background:${c}"></div><div class="a">${a}</div><div class="t">${t}</div></div>`).join("");
+titreCarte("Du pétrole au soleil : repères");
+</script></body></html>

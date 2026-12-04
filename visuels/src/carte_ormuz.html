@@ -1,0 +1,16 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="source">Fond de carte : Natural Earth · Largeur : AIE (Agence internationale de l'énergie)</div>
+<script>
+const svg = document.getElementById("c");
+const P = dessinerCarte(svg, { ouest: 53.5, est: 59, sud: 24, nord: 28, couleurs: { [PAYS.EAU]: "var(--rouge)", [PAYS.IRAN]: "#c9a46d" },
+  mers: [{ nom: "Golfe arabo-persique", lon: 54.6, lat: 26.4, taille: 40 }, { nom: "Golfe d'Oman", lon: 57.9, lat: 25.0, taille: 40 }],
+  pays: [{ nom: "IRAN", lon: 56.8, lat: 27.6 }, { nom: "OMAN", lon: 56.25, lat: 26.0, taille: 30 }, { nom: "ÉMIRATS", lon: 55.0, lat: 24.4, taille: 40 }],
+  villes: [{ nom: "Bandar Abbas", lon: 56.27, lat: 27.18 }, { nom: "Dubaï", lon: 55.27, lat: 25.2, ancre: "end", dx: -24 }] });
+ligne(svg, P, [[55.0, 26.45], [56.0, 26.62], [56.5, 26.5]], { stroke: "#222", "stroke-width": 12 });
+fleche(svg, P, [56.5, 26.5], [57.5, 25.6], { courbure: -0.1, stroke: "#222", epaisseur: 12 });
+const [x, y] = P(56.2, 26.75);
+const t = el("text", { x, y, class: "lbl", "font-size": 52, "text-anchor": "middle" }, svg); t.textContent = "Détroit d'Ormuz";
+bulle(P, { lon: 58.3, lat: 27.0, n: "≈ 40 km", t: "de large au plus étroit" });
+titreCarte("Ormuz, le goulet du Golfe");
+</script></body></html>

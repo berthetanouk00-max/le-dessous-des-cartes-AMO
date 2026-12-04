@@ -1,0 +1,33 @@
+<!--#tete-->
+<style>
+  .img { position:absolute; inset:0; background-size: cover; background-position: center; }
+  .voile { position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 75%, rgba(0,0,0,.45) 100%); }
+  .lieu { position:absolute; left: 110px; top: 70px; font-family: "Oswald"; font-weight: 500; font-size: 76px; color: #fff;
+    text-shadow: 0 3px 10px rgba(0,0,0,.55); }
+  .cartouche { position:absolute; right: 90px; bottom: 110px; background: var(--creme); color: #23393b; padding: 26px 40px; border-left: 18px solid var(--jaune);
+    box-shadow: 0 12px 40px rgba(0,0,0,.4); max-width: 820px; }
+  .cartouche .a { font-family: "Bebas"; font-size: 72px; line-height: .95; color: var(--teal-dark); }
+  .cartouche .b { font-family: "Oswald"; font-size: 36px; line-height: 1.2; margin-top: 8px; }
+</style>
+<div class="img" id="img"></div><div class="voile"></div>
+<div class="lieu" id="lieu"></div>
+<div class="source" id="source"></div>
+<script>
+document.getElementById("img").style.backgroundImage = `url(../photos/${P.fichier})`;
+if (P.position) document.getElementById("img").style.backgroundPosition = P.position;
+document.getElementById("lieu").textContent = P.lieu || "";
+document.getElementById("source").textContent = "Photo : " + P.credit;
+if (P.portrait) {
+  document.body.style.background = "var(--teal)";
+  const im = document.getElementById("img");
+  Object.assign(im.style, { left: "200px", top: "130px", right: "auto", bottom: "auto", width: "560px", height: "820px",
+    border: "10px solid var(--creme)", boxShadow: "0 20px 50px rgba(0,0,0,.4)" });
+  document.querySelector(".voile").style.display = "none";
+}
+if (P.cartouche) {
+  const c = document.createElement("div"); c.className = "cartouche";
+  if (P.portrait) Object.assign(c.style, { left: "860px", right: "auto", top: "380px", bottom: "auto" });
+  c.innerHTML = P.cartouche.map((l, i) => `<div class="${i ? "b" : "a"}">${l}</div>`).join("");
+  document.body.appendChild(c);
+}
+</script></body></html>

@@ -66,3 +66,73 @@ function dessinerCarte(svg, opts) {
   }
   return P;
 }
+
+// ---- Éléments complémentaires ----
+// Contours des 7 émirats (window.EMIRATS, injecté par render.js)
+function dessinerEmirats(svg, P, proj, couleurs = {}) {
+  const path = d3.geoPath(proj);
+  const g = el("g", {}, svg);
+  for (const f of window.EMIRATS.features) {
+    if (f.properties.nom === "Neutral Zone") continue;
+    el("path", { d: path(f), fill: couleurs[f.properties.nom] || "var(--rouge)", stroke: "#fff", "stroke-width": 3 }, g);
+  }
+}
+
+// Ligne (oléoduc, frontière…) : points [lon, lat]
+function ligne(svg, P, pts, style = {}) {
+  const d = pts.map((p, i) => (i ? "L" : "M") + P(...p).join(",")).join(" ");
+  return el("path", Object.assign({ d, fill: "none", stroke: "var(--rouge)", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, style), svg);
+}
+
+// Flèche courbe entre deux points [lon, lat]
+function fleche(svg, P, a, b, style = {}) {
+  const defs = svg.querySelector("defs") || el("defs", {}, svg);
+  const id = "pointe" + Math.random().toString(36).slice(2, 7);
+  const couleur = style.stroke || "var(--rouge)";
+  const m = el("marker", { id, viewBox: "0 0 10 10", refX: 6, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: couleur }, m);
+  const [x1, y1] = P(...a), [x2, y2] = P(...b);
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+  const k = style.courbure ?? 0.25;
+  const cx = mx - dy * k, cy = my + dx * k;
+  return el("path", { d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, fill: "none", stroke: couleur,
+    "stroke-width": style.epaisseur || 12, "stroke-linecap": "round", "marker-end": `url(#${id})`, opacity: style.opacite || 1 }, svg);
+}
+
+// Point avec étiquette (sites énergétiques…)
+function site(svg, P, s) {
+  const [x, y] = P(s.lon, s.lat);
+  el("circle", { cx: x, cy: y, r: s.r || 22, fill: s.couleur || "var(--jaune)", stroke: "#fff", "stroke-width": 5 }, svg);
+  if (s.icone) { const t = el("text", { x, y: y + 11, "text-anchor": "middle", "font-size": 30 }, svg); t.textContent = s.icone; }
+  const t = el("text", { x: x + (s.dx ?? 34), y: y + (s.dy ?? 12), class: "lbl", "font-size": s.taille || 40, "text-anchor": s.ancre || "start" }, svg);
+  t.textContent = s.nom;
+}
+
+// Bulle HTML positionnée sur un point [lon, lat] (décalage dx, dy en px)
+function bulle(P, s) {
+  const [x, y] = P(s.lon, s.lat);
+  const b = document.createElement("div");
+  b.className = "bulle";
+  if (s.couleur) b.style.background = s.couleur;
+  b.style.left = (x + (s.dx || 0) - 115) + "px"; b.style.top = (y + (s.dy || 0) - 115) + "px";
+  b.innerHTML = `<div class="n" style="white-space:nowrap;${s.n.length > 5 ? "font-size:60px" : ""}">${s.n}</div><div class="t">${s.t}</div>`;
+  document.body.appendChild(b);
+}
+
+// Titre de carte en haut à gauche
+function titreCarte(texte) {
+  const d = document.createElement("div");
+  d.className = "titre-carte"; d.innerHTML = texte; document.body.appendChild(d);
+}
+
+// Carte du monde stylée (fond turquoise, contours crème) ; renvoie la projection
+function carteMonde(svg, opts = {}) {
+  const proj = (opts.proj || d3.geoNaturalEarth1()).fitExtent([[40, 40], [1880, 1040]], opts.cadre || { type: "Sphere" });
+  const path = d3.geoPath(proj);
+  el("rect", { width: 1920, height: 1080, fill: "var(--teal)" }, svg);
+  el("path", { d: path(d3.geoGraticule().step([20, 20])()), fill: "none", stroke: "var(--creme)", "stroke-width": 1, opacity: .25 }, svg);
+  const pays = topojson.feature(WORLD, WORLD.objects.countries).features;
+  const g = el("g", {}, svg);
+  for (const p of pays) el("path", { d: path(p), fill: (opts.couleurs || {})[p.id] || "#4f9a97", stroke: "var(--creme)", "stroke-width": 1.2, "stroke-opacity": .7 }, g);
+  return (lon, lat) => proj([lon, lat]);
+}

@@ -1,0 +1,17 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="source">Fond de carte : Natural Earth · Sources : Reuters ; Al Jazeera, avril 2026</div>
+<script>
+const svg = document.getElementById("c");
+const P = dessinerCarte(svg, { ouest: 38, est: 62, sud: 15.5, nord: 31, couleurs: { [PAYS.EAU]: "var(--rouge)", [PAYS.ARABIE]: "#5c9e6e" },
+  mers: [{ nom: "Golfe arabo-persique", lon: 51.2, lat: 27.6, angle: 32, taille: 38 }],
+  villes: [{ nom: "Riyad", lon: 46.7, lat: 24.7, capitale: true, dy: -24 }, { nom: "Abou Dhabi", lon: 54.37, lat: 24.45, capitale: true, ancre: "end", dx: -26, dy: -24 }] });
+fleche(svg, P, [47.6, 23.4], [53.3, 23.2], { courbure: 0.12, stroke: "#fff", epaisseur: 10 });
+fleche(svg, P, [53.3, 23.2], [47.6, 23.4], { courbure: 0.12, stroke: "#fff", epaisseur: 10 });
+const boite = (x, y, titre, txt, c) => { const d = document.createElement("div"); d.className = "legende";
+  Object.assign(d.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto", width: "560px", borderLeft: `16px solid ${c}` });
+  d.innerHTML = `<b style="font-family:Bebas;font-size:54px;font-weight:400">${titre}</b><br>${txt}`; document.body.appendChild(d); };
+boite(120, 700, "Arabie saoudite", "Chef de file de l'OPEP : limiter la production pour soutenir les prix", "#5c9e6e");
+boite(1240, 700, "Émirats arabes unis", "Hors de l'OPEP depuis le 1er mai 2026 : produire davantage", "var(--rouge)");
+titreCarte("Deux alliés devenus concurrents");
+</script></body></html>

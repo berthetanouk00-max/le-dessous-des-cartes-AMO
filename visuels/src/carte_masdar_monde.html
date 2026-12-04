@@ -1,0 +1,13 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="source">Source : Masdar ; WAM, janvier 2026</div>
+<script>
+const svg = document.getElementById("c");
+const P = carteMonde(svg, { couleurs: { [PAYS.EAU]: "var(--rouge)" } });
+const [x, y] = P(54.4, 24.4);
+for (const r of [60, 140, 240]) el("circle", { cx: x, cy: y, r, fill: "none", stroke: "var(--jaune)", "stroke-width": 6, opacity: 1 - r / 320 }, svg);
+bulle(P, { lon: -40, lat: 10, n: "+ de 40", t: "pays où Masdar est présente" });
+bulle(P, { lon: 105, lat: -15, n: "65 GW", t: "de capacités en 2026" });
+bulle(P, { lon: 150, lat: 25, n: "100 GW", t: "objectif pour 2030", couleur: "rgba(229,83,75,.92)" });
+titreCarte("Masdar, ambition mondiale");
+</script></body></html>

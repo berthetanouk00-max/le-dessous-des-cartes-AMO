@@ -1,0 +1,28 @@
+<!--#tete-->
+<style>
+  body { background: var(--teal); }
+  .fond { position:absolute; inset:0; background: repeating-linear-gradient(0deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px),
+          repeating-linear-gradient(90deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px); }
+  .boite { position: absolute; left: 200px; top: 50%; transform: translateY(-50%); width: 1520px; background: var(--creme); color: #23393b;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35); display: grid; grid-template-columns: 26px 1fr; }
+  .bande { background: var(--jaune); }
+  .contenu { padding: 60px 80px 70px; }
+  h1 { font-family: "Bebas"; font-size: 110px; line-height: .9; color: var(--teal-dark); letter-spacing: 2px; }
+  h2 { font-family: "Oswald"; font-weight: 400; font-size: 40px; color: #5b6a70; margin-top: 8px; }
+  .grille { display: grid; gap: 50px; margin-top: 60px; }
+  .n { font-family: "Bebas"; font-size: 150px; line-height: .85; color: var(--rouge); }
+  .n small { font-size: 70px; }
+  .t { font-family: "Oswald"; font-size: 36px; line-height: 1.15; margin-top: 12px; }
+  .source { color: #fff; }
+</style>
+<div class="fond"></div>
+<div class="boite"><div class="bande"></div><div class="contenu">
+  <h1 id="h1"></h1><h2 id="h2"></h2><div class="grille" id="g"></div>
+</div></div>
+<div class="source" id="src"></div>
+<script>
+h1.textContent = P.titre; h2.innerHTML = P.sous || "";
+g.style.gridTemplateColumns = `repeat(${P.chiffres.length}, 1fr)`;
+g.innerHTML = P.chiffres.map(c => `<div><div class="n">${c.n}${c.u ? ` <small>${c.u}</small>` : ""}</div><div class="t">${c.t}</div></div>`).join("");
+src.textContent = "Source : " + P.source;
+</script></body></html>

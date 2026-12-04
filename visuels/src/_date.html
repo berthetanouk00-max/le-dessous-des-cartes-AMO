@@ -1,0 +1,16 @@
+<!--#tete-->
+<style>
+  body { background: var(--teal); }
+  .fond { position:absolute; inset:0; background: repeating-linear-gradient(0deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px),
+          repeating-linear-gradient(90deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px); }
+  .bloc { position:absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+  .date { display:inline-block; background: var(--jaune); color: #1f3536; font-family: "Bebas"; font-size: 150px; line-height: 1; padding: 20px 60px 6px; }
+  .txt { font-family: "Oswald"; font-weight: 400; font-size: 70px; line-height: 1.2; margin: 50px auto 0; max-width: 1500px; color: var(--creme); }
+  .sous { font-family: "Oswald"; font-weight: 300; font-size: 44px; margin-top: 24px; color: var(--creme); opacity: .9; }
+</style>
+<div class="fond"></div>
+<div class="bloc"><div class="date" id="d"></div><div class="txt" id="t"></div><div class="sous" id="s"></div></div>
+<div class="source" id="src"></div>
+<script>
+d.textContent = P.date; t.innerHTML = P.texte; s.innerHTML = P.sous || ""; src.textContent = P.source ? "Source : " + P.source : "";
+</script></body></html>

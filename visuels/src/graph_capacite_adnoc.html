@@ -1,0 +1,24 @@
+<!--#tete-->
+<style>
+  body { background: var(--teal); }
+  .fond { position:absolute; inset:0; background: repeating-linear-gradient(0deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px), repeating-linear-gradient(90deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px); }
+  .barres { position:absolute; left: 260px; right: 260px; bottom: 170px; height: 640px; display:flex; align-items:flex-end; gap: 120px; border-bottom: 6px solid var(--creme); }
+  .b { flex:1; text-align:center; }
+  .b .v { font-family:"Bebas"; font-size: 110px; line-height: 1; }
+  .b .r { margin-top: 10px; }
+  .b .l { position:absolute; bottom: -120px; width: 380px; font-family:"Oswald"; font-size: 36px; line-height:1.15; }
+  .b .l { position: static; margin-top: 20px; }
+  .lab { position:absolute; left: 260px; right: 260px; bottom: 50px; display:flex; gap:120px; font-family:"Oswald"; font-size: 34px; line-height:1.15; text-align:center; }
+  .lab div { flex:1; }
+  .source { color: #fff; left: auto; right: 48px; top: 70px; bottom: auto; }
+</style>
+<div class="fond"></div>
+<div class="barres" id="b"></div>
+<div class="lab" id="lab"></div>
+<div class="source">Sources : S&P Global ; ADNOC ; Platts (production 2025)</div>
+<script>
+const D = [["≈ 3,0", 3.0, "#8a8f94", "Production réelle 2025<br>(limitée par l'OPEP+)"], ["4,85", 4.85, "var(--creme)", "Capacité de production<br>2024"], ["5,0", 5.0, "var(--rouge)", "Objectif de capacité<br>2027"]];
+b.innerHTML = D.map(([t, v, c]) => `<div class="b"><div class="v">${t}</div><div class="r" style="height:${v / 5 * 470}px;background:${c}"></div></div>`).join("");
+lab.innerHTML = D.map(d => `<div>${d[3]}</div>`).join("");
+titreCarte("Pétrole : millions de barils par jour");
+</script></body></html>

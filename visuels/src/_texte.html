@@ -1,0 +1,19 @@
+<!--#tete-->
+<style>
+  body { background: var(--gris); }
+  .bande { position:absolute; left:0; top:0; bottom:0; width: 60px; background: var(--jaune); }
+  .bloc { position:absolute; left: 220px; right: 220px; top: 50%; transform: translateY(-50%); }
+  .sur { font-family: "Oswald"; font-weight: 500; font-size: 42px; letter-spacing: 8px; color: var(--jaune); text-transform: uppercase; }
+  .txt { font-family: "Oswald"; font-weight: 400; font-size: 82px; line-height: 1.18; color: #fff; margin-top: 30px; }
+  .txt em { font-style: normal; color: var(--jaune); }
+  .cit { font-family: "Open Sans"; font-style: italic; font-size: 54px; line-height: 1.4; color: #fff; margin-top: 30px; }
+  .trad { font-family: "Oswald"; font-weight: 300; font-size: 44px; line-height: 1.3; color: var(--creme); margin-top: 40px; }
+</style>
+<div class="bande"></div>
+<div class="bloc"><div class="sur" id="sur"></div><div id="corps"></div></div>
+<div class="source" id="src"></div>
+<script>
+sur.textContent = P.sur || "";
+corps.innerHTML = P.citation ? `<div class="cit">« ${P.citation} »</div><div class="trad">${P.traduction || ""}</div>` : `<div class="txt">${P.texte}</div>`;
+src.textContent = P.source ? "Source : " + P.source : "";
+</script></body></html>

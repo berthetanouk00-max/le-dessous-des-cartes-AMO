@@ -1,0 +1,15 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="source">Fond de carte : Natural Earth · Localisation approximative · Source : The National</div>
+<script>
+const svg = document.getElementById("c");
+const P = dessinerCarte(svg, { ouest: 50.8, est: 57, sud: 22.6, nord: 26.8, couleurs: { [PAYS.EAU]: "var(--rouge)" },
+  mers: [{ nom: "Golfe arabo-persique", lon: 53, lat: 26.2, taille: 40 }],
+  pays: [{ nom: "ÉMIRATS ARABES UNIS", lon: 54.4, lat: 23.3, taille: 40 }, { nom: "QATAR", lon: 51.2, lat: 25.3, taille: 32 }],
+  villes: [{ nom: "Abou Dhabi", lon: 54.37, lat: 24.45, capitale: true }] });
+fleche(svg, P, [53.1, 25.3], [56.6, 26.2], { courbure: -0.15, stroke: "#222", epaisseur: 10 });
+const [x, y] = P(56.3, 26.45); const t = el("text", { x, y, class: "lbl", "font-size": 40, "text-anchor": "end" }, svg); t.textContent = "vers le Japon";
+site(svg, P, { nom: "Île de Das", lon: 52.87, lat: 25.15, couleur: "#222", dx: -34, ancre: "end" });
+site(svg, P, { nom: "Gisement d'Umm Shaif (1958)", lon: 53.2, lat: 25.45, couleur: "#555", r: 16, dy: -20, taille: 34 });
+titreCarte("1962 : le premier baril");
+</script></body></html>

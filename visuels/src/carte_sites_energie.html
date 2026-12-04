@@ -1,0 +1,22 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="legende"><i style="background:#222;border-radius:50%"></i>Pétrole et gaz<br><i style="background:var(--jaune);border-radius:50%"></i>Solaire<br><i style="background:var(--vert);border-radius:50%"></i>Nucléaire</div>
+<div class="source">Fond de carte : Natural Earth · Localisations approximatives</div>
+<script>
+const svg = document.getElementById("c");
+const P = dessinerCarte(svg, { ouest: 51.3, est: 57.3, sud: 22.5, nord: 26.5, couleurs: { [PAYS.EAU]: "#f0c27a" },
+  mers: [{ nom: "Golfe arabo-persique", lon: 53.6, lat: 25.9, taille: 40 }],
+  villes: [{ nom: "Abou Dhabi", lon: 54.37, lat: 24.45, capitale: true, dy: -20, taille: 40 }, { nom: "Dubaï", lon: 55.27, lat: 25.2, taille: 40, dy: -16 }] });
+const sites = [
+  { nom: "Île de Das", lon: 52.87, lat: 25.15, couleur: "#222" },
+  { nom: "Habshan", lon: 53.7, lat: 23.85, couleur: "#222" },
+  { nom: "Ruwais", lon: 52.73, lat: 24.11, couleur: "#222", dx: -34, ancre: "end", dy: -14 },
+  { nom: "Barakah", lon: 52.8, lat: 23.96, couleur: "var(--vert)", dx: -34, ancre: "end", dy: 34 },
+  { nom: "Shams 1", lon: 53.7, lat: 23.57, couleur: "var(--jaune)", dy: 40 },
+  { nom: "Al Dhafra", lon: 54.6, lat: 24.06, couleur: "var(--jaune)" },
+  { nom: "Noor Abu Dhabi", lon: 55.33, lat: 24.47, couleur: "var(--jaune)", dy: 44 },
+  { nom: "Fujaïrah", lon: 56.35, lat: 25.12, couleur: "#222" },
+];
+sites.forEach(s => site(svg, P, s));
+titreCarte("Pétrole et soleil dans le même désert");
+</script></body></html>

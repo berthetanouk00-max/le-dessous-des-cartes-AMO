@@ -1,0 +1,16 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="source">Part des exportations de brut émirien · Source : Energy Research Unit, via Attaqa (2024)</div>
+<script>
+const svg = document.getElementById("c");
+const P = carteMonde(svg, { proj: d3.geoMercator(), cadre: { type: "MultiPoint", coordinates: [[35, -5], [150, 52]] },
+  couleurs: { [PAYS.EAU]: "var(--rouge)", [PAYS.JAPON]: "var(--jaune)", [PAYS.CHINE]: "var(--jaune)", [PAYS.INDE]: "var(--jaune)" } });
+const eau = [54.4, 24.4];
+fleche(svg, P, eau, [139, 36], { epaisseur: 30, courbure: 0.18, stroke: "var(--creme)" });
+fleche(svg, P, eau, [116, 33], { epaisseur: 24, courbure: 0.2, stroke: "var(--creme)" });
+fleche(svg, P, eau, [76, 18], { epaisseur: 16, courbure: 0.3, stroke: "var(--creme)" });
+bulle(P, { lon: 139, lat: 36, dx: 80, dy: 160, n: "26,6 %", t: "Japon" });
+bulle(P, { lon: 108, lat: 34, dy: -170, n: "20,7 %", t: "Chine" });
+bulle(P, { lon: 78, lat: 15, dy: 150, n: "12,3 %", t: "Inde" });
+titreCarte("Le pétrole émirien part vers l'Asie");
+</script></body></html>

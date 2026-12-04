@@ -1,0 +1,14 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="source">Source : World Nuclear Association ; ENEC</div>
+<script>
+const svg = document.getElementById("c");
+const P = carteMonde(svg, { proj: d3.geoMercator(), cadre: { type: "MultiPoint", coordinates: [[35, 5], [145, 50]] },
+  couleurs: { [PAYS.EAU]: "var(--rouge)", [PAYS.COREE]: "var(--jaune)" } });
+fleche(svg, P, [127.5, 36.5], [54.6, 24.2], { epaisseur: 22, courbure: 0.22, stroke: "var(--creme)" });
+bulle(P, { lon: 92, lat: 40, n: "2009", t: "contrat attribué au Coréen KEPCO" });
+bulle(P, { lon: 120, lat: 22, n: "20 Md$", t: "environ, pour 4 réacteurs" });
+site(svg, P, { nom: "Corée du Sud", lon: 127.5, lat: 36.5, couleur: "var(--jaune)", dx: -30, dy: -40, ancre: "end" });
+site(svg, P, { nom: "Barakah", lon: 52.8, lat: 23.96, couleur: "var(--vert)", dy: 60 });
+titreCarte("Un nucléaire venu d'Asie");
+</script></body></html>

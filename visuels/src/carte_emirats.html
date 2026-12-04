@@ -1,0 +1,15 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="source">Fond de carte : Natural Earth · Réserves : EIA</div>
+<script>
+const svg = document.getElementById("c");
+const P = dessinerCarte(svg, { ouest: 51.2, est: 57.2, sud: 22.3, nord: 26.6, mers: [{ nom: "Golfe arabo-persique", lon: 53.2, lat: 25.9, taille: 40 }, { nom: "Golfe d'Oman", lon: 57, lat: 24.6, angle: -60, taille: 34 }],
+  pays: [{ nom: "ARABIE SAOUDITE", lon: 52.2, lat: 22.6, taille: 36 }, { nom: "OMAN", lon: 56.4, lat: 23.2, taille: 36 }] });
+const proj = d3.geoMercator().fitExtent([[0, 0], [1920, 1080]], { type: "MultiPoint", coordinates: [[51.2, 22.3], [57.2, 26.6]] });
+dessinerEmirats(svg, P, proj, { "Abu Dhabi": "var(--rouge)", "Dubay": "#f0a33a", "Sharjah": "#f6c25c", "Ajman": "#f0a33a", "Umm Al Qaywayn": "#f6c25c", "Ras Al Khaymah": "#f0a33a", "Fujayrah": "#f6c25c" });
+const noms = [["Abou Dhabi", 53.9, 23.5, 70, "middle"], ["Dubaï", 55.3, 24.75, 44, "middle"], ["Charjah", 55.75, 24.95, 36, "start"],
+  ["Ajman", 55.2, 25.55, 34, "end"], ["Oumm al-Qaïwaïn", 55.45, 25.75, 34, "end"], ["Ras el-Khaïmah", 55.75, 26.1, 34, "end"], ["Fujaïrah", 56.6, 25.45, 36, "start"]];
+for (const [n, lon, lat, t, a] of noms) { const [x, y] = P(lon, lat); const e = el("text", { x, y, class: "lbl", "font-size": t, "text-anchor": a }, svg); e.textContent = n; }
+titreCarte("Une fédération de sept émirats (1971)");
+bulle(P, { lon: 53.2, lat: 23.0, n: "≈ 95 %", t: "des réserves de pétrole à Abou Dhabi", couleur: "rgba(150,40,35,.9)" });
+</script></body></html>

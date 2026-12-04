@@ -1,0 +1,33 @@
+<!--#tete-->
+<style>
+  body { background: var(--teal); }
+  .fond { position:absolute; inset:0; background: repeating-linear-gradient(0deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px), repeating-linear-gradient(90deg, transparent 0 89px, rgba(253,241,220,.12) 89px 90px); }
+  .leg { position:absolute; left: 1050px; top: 330px; font-family: "Oswald"; font-size: 52px; line-height: 1.9; }
+  .leg i { display:inline-block; width: 46px; height: 46px; border-radius: 50%; margin-right: 26px; vertical-align: -6px; border: 4px solid var(--creme); }
+  .leg b { font-family: "Bebas"; font-weight: 400; font-size: 80px; margin-right: 18px; vertical-align: -6px; }
+  .centre { position:absolute; left: 230px; top: 530px; width: 640px; text-align:center; font-family:"Bebas"; font-size: 120px; line-height: .9; }
+  .centre small { display:block; font-family: "Oswald"; font-size: 36px; }
+  .source { color: #fff; }
+</style>
+<div class="fond"></div><script>window.DONNEES = { annee: "2025", titre: "Un tiers d'électricité sans CO₂ (2025)", source: "Enerdata ; Gulf News", parts: [["Gaz", 66, "#8a8f94"], ["Nucléaire", 24, "var(--vert)"], ["Solaire", 9, "var(--jaune)"], ["Autres", 1, "#3b4b50"]] };</script>
+<svg id="c" width="1920" height="1080" style="position:absolute"></svg>
+<div class="centre" id="annee"></div>
+<div class="leg" id="leg"></div>
+<div class="source" id="src"></div>
+<script>
+const D = window.DONNEES || { annee: "2024", titre: "D'où vient l'électricité ? (2024)", source: "EIA ; AIE",
+  parts: [["Gaz", 71, "#8a8f94"], ["Nucléaire", 20, "var(--vert)"], ["Solaire", 9, "var(--jaune)"]] };
+const svg = document.getElementById("c"); const cx = 550, cy = 600, R = 330, r = 190;
+let a0 = -Math.PI / 2;
+for (const [n, v, c] of D.parts) {
+  const a1 = a0 + v / 100 * 2 * Math.PI, g = a1 - a0 > Math.PI ? 1 : 0;
+  const p = (a, rr) => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
+  const [x0, y0] = p(a0, R), [x1, y1] = p(a1, R), [x2, y2] = p(a1, r), [x3, y3] = p(a0, r);
+  el("path", { d: `M${x0},${y0} A${R},${R} 0 ${g} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${g} 0 ${x3},${y3} Z`, fill: c, stroke: "var(--teal)", "stroke-width": 8 }, svg);
+  a0 = a1;
+}
+annee.innerHTML = D.annee + "<small>production d'électricité</small>";
+leg.innerHTML = D.parts.map(([n, v, c]) => `<div><i style="background:${c}"></i><b>${v} %</b>${n}</div>`).join("");
+src.textContent = "Source : " + D.source;
+titreCarte(D.titre);
+</script></body></html>

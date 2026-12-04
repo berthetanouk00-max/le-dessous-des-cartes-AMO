@@ -1,0 +1,18 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="legende"><i style="background:var(--rouge)"></i>Oléoduc Habshan–Fujaïrah (2012)<br><i style="background:repeating-linear-gradient(90deg,#222 0 8px,transparent 8px 14px)"></i>Second oléoduc (prévu en 2027)</div>
+<div class="source">Fond de carte : Natural Earth · Tracés simplifiés · Sources : Al Jazeera ; CNBC, mai 2026</div>
+<script>
+const svg = document.getElementById("c");
+const P = dessinerCarte(svg, { ouest: 51.8, est: 58.6, sud: 22.8, nord: 27.4, couleurs: { [PAYS.EAU]: "#f0c27a" },
+  mers: [{ nom: "Golfe arabo-persique", lon: 53.6, lat: 26.3, taille: 40 }, { nom: "Golfe d'Oman", lon: 57.8, lat: 24.6, taille: 38 }],
+  pays: [{ nom: "IRAN", lon: 56.5, lat: 27.1 }] });
+ligne(svg, P, [[53.7, 23.85], [54.6, 24.05], [55.5, 24.45], [56.0, 24.85], [56.35, 25.12]], { "stroke-width": 14 });
+ligne(svg, P, [[53.75, 23.7], [54.65, 23.9], [55.6, 24.3], [56.15, 24.75], [56.4, 25.0]], { stroke: "#222", "stroke-width": 8, "stroke-dasharray": "18 14" });
+site(svg, P, { nom: "Habshan", lon: 53.7, lat: 23.85, couleur: "#222", dx: -34, ancre: "end" });
+site(svg, P, { nom: "Fujaïrah", lon: 56.35, lat: 25.12, couleur: "#222" });
+const [x, y] = P(56.45, 26.55);
+const t = el("text", { x, y: y + 22, "text-anchor": "middle", "font-size": 90, fill: "var(--rouge)", "font-family": "Oswald", "font-weight": 700 }, svg); t.textContent = "✕";
+bulle(P, { lon: 53.0, lat: 24.9, n: "1,5 Mb/j", t: "capacité de l'oléoduc actuel" });
+titreCarte("Contourner Ormuz");
+</script></body></html>
