@@ -1,0 +1,27 @@
+<!--#tete-->
+<style>
+  body { background: radial-gradient(ellipse at center, #4a9794 0%, var(--teal) 55%, var(--teal-dark) 100%); }
+  #monde path.terre { fill: none; stroke: var(--creme); stroke-width: 1.6; opacity: .9; }
+  #monde path.grille { fill: none; stroke: var(--creme); stroke-width: 1.1; opacity: .35; }
+  .titre { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Bebas"; line-height: .88; }
+  .titre .l1 { font-size: 190px; color: var(--jaune); letter-spacing: 4px; }
+  .titre .l2 { font-family: "Oswald"; font-weight: 300; font-size: 150px; color: var(--creme); letter-spacing: 2px; text-transform: uppercase; }
+  .sur { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: "Oswald"; font-weight: 400;
+    font-size: 40px; letter-spacing: 10px; color: var(--creme); text-transform: uppercase; opacity: .9; }
+  .pied { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-family: "Open Sans"; font-size: 26px; color: var(--creme); opacity: .85; letter-spacing: 1px; }
+</style>
+<svg id="monde" width="1920" height="1080"></svg>
+<div class="sur">Le dessous des cartes · maquette</div>
+<div class="titre"><div class="l1">Émirats arabes unis</div><div class="l2">Pétrole et soleil</div></div>
+<div class="pied">Asie et Moyen-Orient · Enjeux d'extraction et ressources énergétiques</div>
+<script>
+const svg = document.getElementById("monde");
+const proj = d3.geoNaturalEarth1().fitExtent([[60, 60], [1860, 1020]], { type: "Sphere" });
+const path = d3.geoPath(proj);
+el("path", { d: path(d3.geoGraticule().step([20, 20])()), class: "grille" }, svg);
+el("path", { d: path(topojson.feature(WORLD, WORLD.objects.land)), class: "terre" }, svg);
+const [x, y] = proj([54.3, 24]);
+el("circle", { cx: x, cy: y, r: 190, fill: "none", stroke: "#235f5d", "stroke-width": 16, opacity: .8 }, svg);
+el("circle", { cx: x, cy: y, r: 70, fill: "var(--rouge)", opacity: .9 }, svg);
+el("circle", { cx: x, cy: y, r: 82, fill: "none", stroke: "#d9cbb5", "stroke-width": 10, "stroke-dasharray": "90 40" }, svg);
+</script></body></html>

@@ -1,0 +1,27 @@
+<!--#tete-->
+<svg id="c" width="1920" height="1080"></svg>
+<div class="bulle" style="left:860px; top:730px"><div class="n">111</div><div class="t">milliards de barils de réserves</div></div>
+<div class="source">Fond de carte : Natural Earth · Réserves : EIA (2023)</div>
+<script>
+dessinerCarte(document.getElementById("c"), {
+  ouest: 38, est: 62, sud: 15.5, nord: 31,
+  couleurs: { [PAYS.EAU]: "var(--rouge)" },
+  mers: [
+    { nom: "Golfe arabo-persique", lon: 51.2, lat: 27.6, angle: 32, taille: 38 },
+    { nom: "Golfe d'Oman", lon: 59.3, lat: 24.3, angle: -30 },
+    { nom: "Mer Rouge", lon: 39.2, lat: 20.5, angle: 62 },
+    { nom: "Mer d'Arabie", lon: 59, lat: 18 },
+  ],
+  pays: [
+    { nom: "ARABIE\nSAOUDITE", lon: 45, lat: 23.3 },
+    { nom: "IRAN", lon: 56, lat: 30 },
+    { nom: "OMAN", lon: 56.6, lat: 20.3, taille: 40 },
+    { nom: "ÉMIRATS\nARABES UNIS", lon: 54, lat: 22.2, taille: 40 },
+  ],
+  villes: [
+    { nom: "Abou Dhabi", lon: 54.37, lat: 24.45, capitale: true, ancre: "end", dx: -26, dy: 30 },
+    { nom: "Dubaï", lon: 55.27, lat: 25.2, ancre: "end", dx: -26, dy: -8 },
+    { nom: "Riyad", lon: 46.7, lat: 24.7, capitale: true },
+  ],
+});
+</script></body></html>

@@ -1,0 +1,41 @@
+/* Charte graphique de la maquette (inspirée des codes de l'émission, sans logo) */
+@font-face { font-family: "Bebas"; src: url(../node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2); }
+@font-face { font-family: "Oswald"; font-weight: 300; src: url(../node_modules/@fontsource/oswald/files/oswald-latin-300-normal.woff2); }
+@font-face { font-family: "Oswald"; font-weight: 400; src: url(../node_modules/@fontsource/oswald/files/oswald-latin-400-normal.woff2); }
+@font-face { font-family: "Oswald"; font-weight: 500; src: url(../node_modules/@fontsource/oswald/files/oswald-latin-500-normal.woff2); }
+@font-face { font-family: "Oswald"; font-weight: 700; src: url(../node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2); }
+@font-face { font-family: "Open Sans"; font-weight: 400; src: url(../node_modules/@fontsource/open-sans/files/open-sans-latin-400-normal.woff2); }
+@font-face { font-family: "Open Sans"; font-weight: 600; src: url(../node_modules/@fontsource/open-sans/files/open-sans-latin-600-normal.woff2); }
+
+:root {
+  --teal: #3d8a87;
+  --teal-dark: #2b6866;
+  --jaune: #f4b400;
+  --creme: #fdf1dc;
+  --rouge: #e5534b;
+  --mer: #29a3dc;
+  --sable: #e4c48f;
+  --gris: #5b6a70;
+  --vert: #5fd3a0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: "Oswald", sans-serif; color: var(--creme); background: #000; position: relative; }
+svg { display: block; }
+
+/* Étiquettes de carte */
+.lbl { font-family: "Oswald"; font-weight: 500; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 6px; stroke-linejoin: round; }
+.lbl-pays { font-family: "Open Sans"; font-weight: 600; letter-spacing: 2px; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.25); stroke-width: 5px; }
+.lbl-mer { font-family: "Open Sans"; font-style: italic; font-weight: 400; fill: #e8f6ff; letter-spacing: 1px; }
+
+/* Légende de source, en bas à gauche */
+.source { position: absolute; left: 48px; bottom: 34px; font-family: "Open Sans"; font-size: 22px; color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+
+/* Bulle chiffrée */
+.bulle { position: absolute; width: 230px; height: 230px; border-radius: 50%; background: rgba(150,110,60,.85);
+  border: 5px solid rgba(255,255,255,.85); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.bulle .n { font-family: "Bebas"; font-size: 84px; line-height: .9; }
+.bulle .t { font-family: "Oswald"; font-size: 22px; line-height: 1.1; max-width: 170px; }

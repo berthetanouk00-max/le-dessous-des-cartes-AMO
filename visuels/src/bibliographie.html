@@ -1,0 +1,30 @@
+<!--#tete-->
+<style>
+  body { background: var(--gris); }
+  .bande { position: absolute; left: 0; top: 0; bottom: 0; width: 190px; background: var(--jaune); }
+  .vertical { position: absolute; left: 205px; bottom: 60px; transform-origin: left bottom; transform: rotate(-90deg) translateY(100%);
+    white-space: nowrap; font-family: "Oswald"; font-weight: 500; color: var(--jaune); text-transform: uppercase; line-height: 1; }
+  .vertical .a { font-size: 92px; display: block; }
+  .vertical .b { font-size: 50px; display: block; margin-top: 8px; }
+  .livres { position: absolute; left: 470px; right: 90px; top: 120px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px; }
+  .livre { height: 520px; background: #1d1d1d; border-right: 14px solid var(--jaune); box-shadow: 0 25px 45px rgba(0,0,0,.45);
+    padding: 34px 26px; display: flex; flex-direction: column; color: #fff; }
+  .livre .aut { font-family: "Open Sans"; font-weight: 600; font-size: 22px; }
+  .livre .tit { font-family: "Oswald"; font-weight: 500; font-size: 44px; line-height: 1.05; margin-top: 40px; text-transform: uppercase; }
+  .livre .ed { margin-top: auto; font-family: "Open Sans"; font-size: 20px; opacity: .8; }
+  .liste { position: absolute; left: 470px; right: 90px; top: 720px; font-family: "Open Sans"; font-size: 25px; line-height: 1.6; color: #fff; }
+  .liste b { color: var(--jaune); font-weight: 600; }
+</style>
+<div class="bande"></div>
+<div class="vertical"><span class="a">Émirats arabes unis</span><span class="b">Bibliographie</span></div>
+<div class="livres">
+  <div class="livre" style="background:#20394a"><div class="aut">Jim Krane</div><div class="tit">Energy Kingdoms</div><div class="ed">Columbia University Press, 2019</div></div>
+  <div class="livre" style="background:#3b2a20"><div class="aut">Christopher M. Davidson</div><div class="tit">Abu Dhabi : Oil and Beyond</div><div class="ed">Hurst, 2009</div></div>
+  <div class="livre"><div class="aut">Fatiha Dazi-Héni</div><div class="tit">Monarchies et sociétés d'Arabie</div><div class="ed">Presses de Sciences Po, 2006</div></div>
+  <div class="livre" style="background:#2f3d2a"><div class="aut">P. Blanc, J.-P. Chagnollaud</div><div class="tit">Atlas du Moyen-Orient</div><div class="ed">Autrement</div></div>
+</div>
+<div class="liste">
+  <b>Données :</b> AIE – Agence internationale de l'énergie · EIA – <i>Country Analysis : United Arab Emirates</i> · Our World in Data · World Nuclear Association<br>
+  <b>Presse :</b> Al Jazeera, Reuters, The National (Abou Dhabi), Le Monde
+</div>
+</body></html>
