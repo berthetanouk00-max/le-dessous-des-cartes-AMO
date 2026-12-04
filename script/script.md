@@ -3,7 +3,9 @@
 
 **Problématique :** les Émirats arabes unis peuvent-ils être à la fois l'un des grands producteurs de pétrole de la planète et un champion de la transition énergétique ?
 
-**Durée visée :** 12 min (entre 10 min 48 et 13 min 12). La voix off fait environ 1 750 mots, lus à environ 150 mots par minute.
+**Durée visée :** 12 min (entre 10 min 48 et 13 min 12), soit environ 1 700 mots de voix off à 150 mots par minute.
+
+> ⚠️ **Version 1 trop courte :** la voix off fait environ 1 100 mots, soit à peu près 7 min 30. Il faut l'allonger d'environ 600 mots une fois le plan validé (exemples, transitions, développement de chaque partie).
 
 Chaque séquence indique les **visuels** (colonne de gauche) et le **texte de la voix off**. Les fichiers déjà réalisés sont signalés par ✅. Les chiffres sont sourcés dans [`sources.md`](sources.md).
 
