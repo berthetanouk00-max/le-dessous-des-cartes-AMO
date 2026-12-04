@@ -46,11 +46,11 @@ module.exports = {
     texte: "Tant que le monde aura besoin de pétrole…<br><em>autant que ce soit le nôtre.</em>" },
 
   // ---------- Photos (Wikimedia Commons, licences libres) ----------
-  photo_cop28: { modele: "photo", fichier: "cop28.jpg", lieu: "COP28, Dubaï, décembre 2023", credit: "Parlement européen / Wikimedia Commons" },
+  photo_cop28: { modele: "photo", fichier: "cop28.jpg", lieu: "COP28, Expo City Dubaï, décembre 2023", credit: "AIEA (IAEA Imagebank), CC BY 2.0 / Wikimedia Commons" },
   photo_al_jaber: { modele: "photo", fichier: "al_jaber.jpg", lieu: "", portrait: true, position: "center 30%", cartouche: ["Sultan Al Jaber", "Président de la COP28 (2023)<br>PDG d'ADNOC, la compagnie pétrolière nationale"], credit: "Arctic Circle, CC BY 2.0 / Wikimedia Commons" },
   photo_solaire: { modele: "photo", fichier: "shams.jpg", lieu: "Centrale solaire Shams 1, Abou Dhabi", credit: "Masdar, CC BY-SA 2.0 / Wikimedia Commons" },
   photo_dubai: { modele: "photo", fichier: "dubai.jpg", lieu: "Dubaï, Émirats arabes unis", credit: "Robert Bock, CC0 / Wikimedia Commons" },
-  photo_masdar_city: { modele: "photo", fichier: "masdar_city.jpg", lieu: "Masdar City, Abou Dhabi", credit: "Renek78, CC BY-SA 4.0 / Wikimedia Commons" },
+  photo_masdar_city: { modele: "photo", fichier: "masdar_city.jpg", lieu: "Masdar City, Abou Dhabi (2022)", credit: "Renek78, CC BY-SA 4.0 / Wikimedia Commons" },
   photo_barakah: { modele: "photo", fichier: "barakah.jpg", lieu: "Centrale nucléaire de Barakah", credit: "Wikiemirati, CC BY-SA 4.0 / Wikimedia Commons" },
   photo_fujairah: { modele: "photo", fichier: "fujairah.jpg", lieu: "Réservoirs de pétrole, port de Fujaïrah", credit: "Jpbowen, CC BY-SA 4.0 / Wikimedia Commons" },
 };
