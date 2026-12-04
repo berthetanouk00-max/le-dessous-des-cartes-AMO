@@ -52,7 +52,7 @@
   "visuels": [
    "carte_localisation"
   ],
-  "texte": "D'abord, situons-nous. Les Émirats arabes unis occupent l'extrémité orientale de la péninsule Arabique. Ils sont bordés par l'Arabie saoudite à l'ouest et au sud, par le sultanat d'Oman à l'est, et font face à l'Iran, de l'autre côté du Golfe.",
+  "texte": "D'abord, situons-nous. Les Émirats arabes unis occupent l'extrémité orientale de la péninsule Arabique. Ils sont bordés par l'Arabie saoudite à l'ouest et au sud, par le sultanat d'Oman à l'est, et font face à l'Iran, de l'autre côté du Golfe. Le pays est petit, à peu près la taille de l'Autriche, et en grande partie désertique. Mais il dispose d'un long littoral, ouvert à la fois sur le Golfe et sur la mer d'Oman. Retenez bien ce détail : il comptera beaucoup dans la suite.",
   "id": "plan_07"
  },
  {
@@ -77,7 +77,7 @@
   "visuels": [
    "photo_dubai"
   ],
-  "texte": "En deux générations, un territoire de pêcheurs de perles, de marchands et de nomades devient l'un des pays les plus riches du monde. La rente pétrolière finance tout : routes, aéroports, ports, gratte-ciel. Elle alimente aussi des fonds souverains qui investissent sur tous les continents.",
+  "texte": "En deux générations, un territoire de pêcheurs de perles, de marchands et de nomades devient l'un des pays les plus riches du monde. La rente pétrolière finance tout : routes, aéroports, ports, gratte-ciel. Elle alimente aussi des fonds souverains qui investissent sur tous les continents : dans des ports, des clubs de football, des entreprises technologiques ou des aéroports. Dubaï, qui a peu de pétrole, a misé très tôt sur le commerce, le tourisme et la finance. Abou Dhabi, elle, reste le coffre-fort de la fédération.",
   "id": "plan_10"
  },
  {
@@ -133,7 +133,7 @@
   "visuels": [
    "photo_masdar_city"
   ],
-  "texte": "Le projet est d'abord très ambitieux, puis revu à la baisse. Mais il a valeur de symbole : un pays pétrolier qui investit dans l'énergie de demain.",
+  "texte": "Le projet est d'abord très ambitieux, puis revu à la baisse. Mais il a valeur de symbole : un pays pétrolier qui investit dans l'énergie de demain. Masdar City accueille aujourd'hui un institut de recherche, des entreprises et le siège de l'Agence internationale pour les énergies renouvelables, l'IRENA. Une manière, pour Abou Dhabi, d'attirer chez elle la diplomatie mondiale de l'énergie.",
   "id": "plan_17"
  },
  {
@@ -158,7 +158,7 @@
    "photo_barakah",
    "encadre_barakah"
   ],
-  "texte": "Le pays a aussi misé sur le nucléaire. À Barakah, à l'ouest d'Abou Dhabi, quatre réacteurs ont été mis en service entre 2020 et 2024. Ils peuvent fournir jusqu'à un quart de l'électricité du pays, sans émettre de CO₂.",
+  "texte": "Le pays a aussi misé sur le nucléaire. À Barakah, à l'ouest d'Abou Dhabi, quatre réacteurs ont été mis en service entre 2020 et 2024. Ils peuvent fournir jusqu'à un quart de l'électricité du pays, sans émettre de CO₂. C'est la première centrale nucléaire du monde arabe. Un choix stratégique : le nucléaire produit jour et nuit, quand le solaire s'arrête au coucher du soleil.",
   "id": "plan_20"
  },
  {
@@ -238,7 +238,7 @@
   "visuels": [
    "carte_ormuz"
   ],
-  "texte": "Reste une fragilité géographique majeure : le détroit d'Ormuz. Ce passage, large d'à peine 40 kilomètres à son point le plus étroit, est bordé au nord par l'Iran. Une grande partie du pétrole du Golfe doit l'emprunter pour rejoindre les marchés asiatiques.",
+  "texte": "Reste une fragilité géographique majeure : le détroit d'Ormuz. Ce passage, large d'à peine 40 kilomètres à son point le plus étroit, est bordé au nord par l'Iran. Une grande partie du pétrole du Golfe doit l'emprunter pour rejoindre les marchés asiatiques. Les pétroliers venus d'Arabie saoudite, du Koweït, d'Irak, du Qatar ou des Émirats passent tous par ce goulet. Depuis des décennies, Téhéran menace régulièrement de le fermer en cas de conflit.",
   "id": "plan_30"
  },
  {
@@ -255,7 +255,7 @@
    "carte_oleoduc",
    "photo_fujairah"
   ],
-  "texte": "Les Émirats disposent pourtant d'une parade. Depuis 2012, un oléoduc d'environ 380 kilomètres relie les champs d'Abou Dhabi au port de Fujaïrah, sur la mer d'Oman, en évitant le détroit. Il peut transporter environ 1,5 million de barils par jour. Et un second oléoduc est en construction pour doubler cette capacité d'ici 2027.",
+  "texte": "Les Émirats disposent pourtant d'une parade. Depuis 2012, un oléoduc d'environ 380 kilomètres relie les champs d'Abou Dhabi au port de Fujaïrah, sur la mer d'Oman, en évitant le détroit. Il peut transporter environ 1,5 million de barils par jour. Et un second oléoduc est en construction pour doubler cette capacité d'ici 2027. Le port de Fujaïrah, sur la mer d'Oman, devient ainsi la porte de sortie stratégique du pétrole émirien, et l'un des grands centres de stockage d'hydrocarbures de la planète.",
   "id": "plan_32"
  },
  {
