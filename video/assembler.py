@@ -14,8 +14,8 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PNG = os.path.join(RACINE, "visuels", "png")
 VOIX = os.path.join(RACINE, "voix")
 FPS = 25
-PAUSE = 0.8            # respiration après chaque phrase (s)
-DUREES_MUETTES = {"titre": 6.0, "bibliographie": 12.0}
+PAUSE = 1.5            # respiration après chaque phrase (s)
+DUREES_MUETTES = {"titre": 8.0, "bibliographie": 15.0}
 MOTS_PAR_SECONDE = 2.5  # pour le mode --essai
 
 
