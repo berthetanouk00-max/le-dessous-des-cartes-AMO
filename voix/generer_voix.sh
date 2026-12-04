@@ -4,7 +4,7 @@
 # Pour changer de voix :  VOIX="Audrey (Premium)" bash generer_voix.sh
 # Lister les voix françaises :  say -v '?' | grep fr_
 VOIX="${VOIX:-Thomas}"
-VITESSE="${VITESSE:-150}"   # mots par minute
+VITESSE="${VITESSE:-140}"   # mots par minute
 cd "$(dirname "$0")"
 mkdir -p audio
 for f in plan_*.txt; do
