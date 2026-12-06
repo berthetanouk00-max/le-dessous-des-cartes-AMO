@@ -14,7 +14,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PNG = os.path.join(RACINE, "visuels", "png")
 VOIX = os.path.join(RACINE, "voix")
 FPS = 25
-PAUSE = 1.8            # respiration après chaque phrase (s)
+PAUSE = float(os.environ.get("PAUSE", 1.0))  # respiration après chaque plan (s)
 DUREES_MUETTES = {"titre": 8.0, "bibliographie": 15.0}
 MOTS_PAR_SECONDE = 2.5  # pour le mode --essai
 
@@ -25,11 +25,31 @@ def duree_audio(f):
     return float(r.stdout.strip())
 
 
+def trouver_audio(plan_id):
+    """Cherche plan_XX avec n'importe quelle extension audio (m4a, mp3, wav, aiff…), insensible à la casse."""
+    dossier = os.path.join(VOIX, "audio")
+    for f in sorted(os.listdir(dossier)) if os.path.isdir(dossier) else []:
+        nom, ext = os.path.splitext(f)
+        if nom.lower().replace(" ", "_") == plan_id and ext.lower() in (".m4a", ".mp3", ".wav", ".aiff", ".aif", ".caf", ".ogg", ".webm", ".mp4", ".qta"):
+            return os.path.join(dossier, f)
+    return None
+
+
+def preparer_audio(source, dest):
+    """Coupe les silences au début et à la fin, puis harmonise le volume (voix enregistrée au micro)."""
+    filtre = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,"
+              "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,"
+              "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", source, "-af", filtre, "-ac", "2", dest], check=True)
+    return dest
+
+
 def segment(plan, sortie, essai):
-    audio = os.path.join(VOIX, "audio", plan["id"] + ".m4a")
+    audio = None if essai else trouver_audio(plan["id"])
     if plan["texte"] and not essai:
-        if not os.path.exists(audio):
-            sys.exit(f"Voix manquante : {audio}")
+        if not audio:
+            sys.exit(f"Voix manquante pour {plan['id']} dans voix/audio")
+        audio = preparer_audio(audio, sortie + ".wav")
         duree = duree_audio(audio) + PAUSE
     elif plan["texte"]:
         duree = len(plan["texte"].split()) / MOTS_PAR_SECONDE + PAUSE
